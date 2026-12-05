@@ -25,5 +25,16 @@
 | `sw.js` | 인터넷이 없을 때도 열리게 하는 캐시 |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | 홈 화면 아이콘 |
 | `make_icons.py` | 아이콘을 다시 만들 때 쓰는 스크립트 |
+| `deploy.sh` | 수정한 내용을 올리고 게시까지 하는 스크립트 |
 
-GitHub Pages의 `main` 브랜치 루트에서 바로 서빙됩니다.
+## 배포 방식 (고칠 때 꼭 지킬 것)
+
+GitHub Pages의 게시 소스는 **`gh-pages` 브랜치 뿌리(`/`)** 로 설정되어 있습니다.
+학습앱을 고칠 때는 `main` 에 커밋한 뒤 게시 브랜치도 같이 밀어야 실제 주소에 반영됩니다.
+
+```bash
+bash deploy.sh "문제 3세트 추가"     # main 커밋 + gh-pages 동기화 + HTTP 200 확인
+```
+
+스크립트 없이 손으로 할 때는 `git push origin main` 후 `git push -f origin main:gh-pages` 를 함께 실행하세요.
+
